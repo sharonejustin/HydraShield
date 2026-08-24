@@ -40,7 +40,7 @@ def parse_trace(input_file, attack_type="none", attack_node=""):
         # Match trace lines:
         #   t <timestamp> /NodeList/<id>/DeviceList/0/$ns3::AquaSimNetDevice/Phy/(Tx|Rx)
         m = re.match(
-            r"t\s+([\d.eE+-]+)\s+/NodeList/(\d+)/.*?/Phy/(Tx|Rx)",
+            r"[tr]\s+([\d.eE+-]+)\s+/NodeList/(\d+)/.*?/Phy/(Tx|Rx)",
             line
         )
 
