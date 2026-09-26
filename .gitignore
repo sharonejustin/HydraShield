@@ -7,3 +7,4 @@ __pycache__/
 build/
 ns-allinone-*/
 *.shd
+.venv/

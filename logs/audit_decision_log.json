@@ -1,1 +1,48 @@
-[]
+[
+  {
+    "plan": "P4",
+    "action": "REROUTE",
+    "details": "Selective forwarding detected (confidence: 85%). Compromised relays: [11, 12, 13]. Rerouting traffic to backup paths.",
+    "commands": [
+      {
+        "target": 11,
+        "command": "REROUTE_VIA",
+        "params": {
+          "bypass_node": 11,
+          "new_route": 12
+        }
+      },
+      {
+        "target": 12,
+        "command": "REROUTE_VIA",
+        "params": {
+          "bypass_node": 12,
+          "new_route": 11
+        }
+      },
+      {
+        "target": 13,
+        "command": "REROUTE_VIA",
+        "params": {
+          "bypass_node": 13,
+          "new_route": 14
+        }
+      }
+    ],
+    "beliefs": {
+      "anomaly_rate": 0.06818181818181818,
+      "attack_type": "selective_forwarding",
+      "attack_confidence": 0.85,
+      "network_health": "DEGRADED",
+      "suspected_nodes": [
+        11,
+        12,
+        13
+      ],
+      "threshold": 1.3186901807785034,
+      "timestamp": "2026-09-15T08:35:31.399295"
+    },
+    "priority_objective": "maintain_packet_delivery_ratio",
+    "timestamp": "2026-09-15T08:35:31.419565"
+  }
+]

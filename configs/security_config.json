@@ -1,1 +1,84 @@
-{}
+{
+  "anomaly_thresholds": {
+    "jamming": {
+      "min_anomaly_rate": 0.50,
+      "description": "Massive PHY-layer flooding creates high anomaly density"
+    },
+    "selective_forwarding": {
+      "min_anomaly_rate": 0.15,
+      "description": "Partial packet drops create moderate anomaly density"
+    },
+    "replay": {
+      "min_anomaly_rate": 0.20,
+      "description": "Duplicate packets create timing anomalies"
+    },
+    "environmental": {
+      "min_anomaly_rate": 0.10,
+      "description": "Environmental noise creates low-level anomalies"
+    }
+  },
+  "node_roles": {
+    "sensors": [0, 1, 2, 3, 4, 5, 6, 7, 8, 9],
+    "relays": [10, 11, 12, 13, 14],
+    "cluster_heads": [15, 16, 17, 18],
+    "buoy": [19]
+  },
+  "routing_table": {
+    "0": 10, "1": 10, "2": 11, "3": 13, "4": 13,
+    "5": 10, "6": 11, "7": 14, "8": 12, "9": 13,
+    "10": 15, "11": 17, "12": 17, "13": 16, "14": 18,
+    "15": 19, "16": 19, "17": 19, "18": 19
+  },
+  "plan_library": {
+    "P0": {
+      "name": "Nominal Monitoring",
+      "trigger": "anomaly_rate < 0.15",
+      "action": "MONITOR"
+    },
+    "P1": {
+      "name": "Anti-Jamming Response",
+      "trigger": "anomaly_rate >= 0.50 AND attack_type == jamming",
+      "action": "FREQUENCY_HOP"
+    },
+    "P2": {
+      "name": "Replay Containment",
+      "trigger": "attack_type == replay",
+      "action": "TRUST_PENALTY"
+    },
+    "P3": {
+      "name": "Coordinated Evacuation",
+      "trigger": "suspected_nodes >= 3",
+      "action": "EVACUATE",
+      "status": "STUB_REQUIRES_MOBILITY"
+    },
+    "P4": {
+      "name": "Selective Forwarding Defense",
+      "trigger": "0.15 <= anomaly_rate < 0.50 AND attack_type == selective_forwarding",
+      "action": "REROUTE"
+    },
+    "P5": {
+      "name": "Federated Model Sync",
+      "trigger": "manual_only",
+      "action": "AGGREGATE_WEIGHTS",
+      "status": "STUB_REQUIRES_DISTRIBUTED_MODELS"
+    },
+    "P6": {
+      "name": "Environmental Storm Response",
+      "trigger": "attack_type == environmental",
+      "action": "POWER_BOOST"
+    }
+  },
+  "trust_parameters": {
+    "initial_trust": 1.0,
+    "decay_rate": 0.1,
+    "recovery_rate": 0.05,
+    "quarantine_threshold": 0.3
+  },
+  "simulation_parameters": {
+    "frequency_khz": 25.0,
+    "tx_power_db": 20.0,
+    "depth_m": 100,
+    "tx_range_m": 200,
+    "n_nodes": 20
+  }
+}

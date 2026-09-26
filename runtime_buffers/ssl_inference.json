@@ -1,1 +1,7 @@
-{}
+{
+  "input_file": "selective_forwarding.csv",
+  "anomaly_rate": 0.06818181818181818,
+  "threshold": 1.3186901807785034,
+  "n_windows": 44,
+  "n_anomalous": 3
+}
